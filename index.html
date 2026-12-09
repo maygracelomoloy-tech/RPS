@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="May Grace's Rock Paper Scissors Game">
+
+    <title>Rock Paper Scissors | May Grace</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <a href="#" class="logo">MG<span>.</span></a>
+
+        <a href="../my_cv/index.html" class="back-link">
+            ← Back to My CV
+        </a>
+    </header>
+
+
+    <main class="game-container">
+
+        <!-- GAME INTRODUCTION -->
+        <section class="game-intro">
+
+            <p class="eyebrow">LET'S PLAY A GAME</p>
+
+            <h1>
+                Rock Paper <span>Scissors.</span>
+            </h1>
+
+            <p class="intro-description">
+                Make your move, challenge the computer,
+                and see who wins!
+            </p>
+
+        </section>
+
+
+        <!-- PLAYER AND COMPUTER -->
+        <section class="players-container">
+
+            <!-- PLAYER CARD -->
+            <div class="player-card">
+
+                <div class="player-image-wrapper">
+                    <img
+                        src="profile.png.png"
+                        alt="May Grace - Player"
+                        class="player-image"
+                    >
+                </div>
+
+                <h2>May Grace</h2>
+
+                <p class="player-label">PLAYER 01</p>
+
+                <div class="choice-display" id="playerChoice">
+                    Waiting...
+                </div>
+
+                <div class="score-card">
+                    <span>YOUR SCORE</span>
+                    <strong id="playerScore">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- VS -->
+            <div class="versus-container">
+                <span class="versus">VS</span>
+                <span class="versus-decoration">✦</span>
+            </div>
+
+
+            <!-- COMPUTER CARD -->
+            <div class="player-card computer-card">
+
+                <div class="player-image-wrapper computer-wrapper">
+                    <img
+                        src="oponent.png"
+                        alt="Computer opponent"
+                        class="player-image"
+                    >
+                </div>
+
+                <h2>Computer</h2>
+
+                <p class="player-label">PLAYER 02</p>
+
+                <div class="choice-display" id="computerChoice">
+                    Waiting...
+                </div>
+
+                <div class="score-card computer-score">
+                    <span>COMPUTER SCORE</span>
+                    <strong id="computerScore">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME AREA -->
+        <section class="game-board">
+
+            <div class="board-heading">
+
+                <p class="eyebrow">YOUR TURN</p>
+
+                <h2>Choose Your Move</h2>
+
+                <p>
+                    Select one of the three options below.
+                </p>
+
+            </div>
+
+
+            <!-- CHOICE BUTTONS -->
+            <div class="choices-container">
+
+                <button class="choice-button" data-choice="rock">
+
+                    <span class="choice-emoji">✊</span>
+
+                    <span class="choice-name">ROCK</span>
+
+                </button>
+
+
+                <button class="choice-button" data-choice="paper">
+
+                    <span class="choice-emoji">✋</span>
+
+                    <span class="choice-name">PAPER</span>
+
+                </button>
+
+
+                <button class="choice-button" data-choice="scissors">
+
+                    <span class="choice-emoji">✌️</span>
+
+                    <span class="choice-name">SCISSORS</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div class="result-container">
+
+                <div class="result-icon" id="resultIcon">
+                    ✨
+                </div>
+
+                <h3 id="resultTitle">
+                    Ready to Play?
+                </h3>
+
+                <p id="resultMessage">
+                    Choose Rock, Paper, or Scissors to start the game.
+                </p>
+
+            </div>
+
+
+            <!-- ROUND INFORMATION -->
+            <div class="round-information">
+
+                <span>
+                    ROUND:
+                    <strong id="roundNumber">0</strong>
+                </span>
+
+                <span class="round-divider">|</span>
+
+                <span id="gameStatus">
+                    Waiting for your move
+                </span>
+
+            </div>
+
+
+            <!-- RESET BUTTON -->
+            <button class="reset-button" id="resetButton">
+                ↻ Restart Game
+            </button>
+
+        </section>
+
+
+        <!-- GAME RULES -->
+        <section class="rules-section">
+
+            <p class="eyebrow">HOW TO PLAY</p>
+
+            <h2>Game <span>Rules</span></h2>
+
+            <div class="rules-grid">
+
+                <div class="rule-card">
+                    <span>✊</span>
+                    <h3>Rock</h3>
+                    <p>Rock beats Scissors.</p>
+                </div>
+
+                <div class="rule-card">
+                    <span>✋</span>
+                    <h3>Paper</h3>
+                    <p>Paper beats Rock.</p>
+                </div>
+
+                <div class="rule-card">
+                    <span>✌️</span>
+                    <h3>Scissors</h3>
+                    <p>Scissors beats Paper.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="game-footer">
+
+            <p>
+                Designed and developed by
+                <strong>May Grace Lomoloy</strong>.
+            </p>
+
+            <p>
+                © 2026 May Grace Lomoloy. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- GAME FUNCTIONALITY -->
+    <script>
+
+        // GAME VARIABLES
+        let playerScore = 0;
+        let computerScore = 0;
+        let round = 0;
+
+        const choices = ["rock", "paper", "scissors"];
+
+        // HTML ELEMENTS
+        const playerScoreDisplay =
+            document.getElementById("playerScore");
+
+        const computerScoreDisplay =
+            document.getElementById("computerScore");
+
+        const playerChoiceDisplay =
+            document.getElementById("playerChoice");
+
+        const computerChoiceDisplay =
+            document.getElementById("computerChoice");
+
+        const resultIcon =
+            document.getElementById("resultIcon");
+
+        const resultTitle =
+            document.getElementById("resultTitle");
+
+        const resultMessage =
+            document.getElementById("resultMessage");
+
+        const roundNumber =
+            document.getElementById("roundNumber");
+
+        const gameStatus =
+            document.getElementById("gameStatus");
+
+        const choiceButtons =
+            document.querySelectorAll(".choice-button");
+
+        const resetButton =
+            document.getElementById("resetButton");
+
+
+        // COMPUTER RANDOM CHOICE
+        function getComputerChoice() {
+
+            const randomIndex =
+                Math.floor(Math.random() * choices.length);
+
+            return choices[randomIndex];
+
+        }
+
+
+        // DISPLAY CHOICE
+        function formatChoice(choice) {
+
+            const emojis = {
+                rock: "✊ Rock",
+                paper: "✋ Paper",
+                scissors: "✌️ Scissors"
+            };
+
+            return emojis[choice];
+
+        }
+
+
+        // PLAY GAME
+        function playGame(playerChoice) {
+
+            const computerChoice = getComputerChoice();
+
+            round++;
+
+            roundNumber.textContent = round;
+
+            playerChoiceDisplay.textContent =
+                formatChoice(playerChoice);
+
+            computerChoiceDisplay.textContent =
+                formatChoice(computerChoice);
+
+
+            // CHECK WINNER
+            if (playerChoice === computerChoice) {
+
+                resultIcon.textContent = "🤝";
+
+                resultTitle.textContent = "It's a Draw!";
+
+                resultMessage.textContent =
+                    "You and the computer chose the same move.";
+
+                gameStatus.textContent = "Round ended in a draw";
+
+            }
+
+            else if (
+
+                (playerChoice === "rock" &&
+                 computerChoice === "scissors") ||
+
+                (playerChoice === "paper" &&
+                 computerChoice === "rock") ||
+
+                (playerChoice === "scissors" &&
+                 computerChoice === "paper")
+
+            ) {
+
+                playerScore++;
+
+                resultIcon.textContent = "🎉";
+
+                resultTitle.textContent = "You Win!";
+
+                resultMessage.textContent =
+                    "Great job! You won this round.";
+
+                gameStatus.textContent = "May Grace wins this round";
+
+            }
+
+            else {
+
+                computerScore++;
+
+                resultIcon.textContent = "🤖";
+
+                resultTitle.textContent = "Computer Wins!";
+
+                resultMessage.textContent =
+                    "The computer won this round. Try again!";
+
+                gameStatus.textContent = "Computer wins this round";
+
+            }
+
+
+            // UPDATE SCORE
+            playerScoreDisplay.textContent = playerScore;
+
+            computerScoreDisplay.textContent = computerScore;
+
+        }
+
+
+        // CHOICE BUTTON EVENTS
+        choiceButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                const playerChoice = this.dataset.choice;
+
+                playGame(playerChoice);
+
+            });
+
+        });
+
+
+        // RESET GAME
+        resetButton.addEventListener("click", function() {
+
+            playerScore = 0;
+            computerScore = 0;
+            round = 0;
+
+            playerScoreDisplay.textContent = 0;
+
+            computerScoreDisplay.textContent = 0;
+
+            roundNumber.textContent = 0;
+
+            playerChoiceDisplay.textContent = "Waiting...";
+
+            computerChoiceDisplay.textContent = "Waiting...";
+
+            resultIcon.textContent = "✨";
+
+            resultTitle.textContent = "Ready to Play?";
+
+            resultMessage.textContent =
+                "Choose Rock, Paper, or Scissors to start the game.";
+
+            gameStatus.textContent = "Waiting for your move";
+
+        });
+
+    </script>
+
+</body>
+</html>
